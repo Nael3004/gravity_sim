@@ -13,9 +13,11 @@ add_executable(gravity_sim
     src/main.cpp
     src/sim.cpp
     src/renderer.cpp
+    src/glad.c
 )
 
 target_include_directories(gravity_sim PRIVATE src)
+target_include_directories(gravity_sim PRIVATE include)
 
 target_link_libraries(gravity_sim
     Eigen3::Eigen

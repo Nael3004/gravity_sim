@@ -9,4 +9,5 @@ struct Body {
     double radius;
 
     double k_energy() const {return (mass * vel.squaredNorm()) / 2;}; 
+    double momentum() const {return (mass * vel.norm());};
 };

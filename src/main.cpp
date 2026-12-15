@@ -1,7 +1,8 @@
 #include <iostream>
 #include <Eigen/Dense>
-#include <GLFW/glfw3.h>
 #include "body.h"
+#include "renderer.h"
+#include "sim.h"
 
 int main() {
     Body b{Eigen::Vector3d(0, 0, 0), Eigen::Vector3d(1, 2, 3),
