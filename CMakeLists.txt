@@ -14,6 +14,10 @@ add_executable(gravity_sim
     src/sim.cpp
     src/renderer.cpp
     src/glad.c
+    src/direct_sum.cpp
+    src/leapfrog.cpp
+    src/semi_implicit.cpp
+    src/shader.cpp
 )
 
 target_include_directories(gravity_sim PRIVATE src)
