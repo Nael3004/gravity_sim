@@ -1,6 +1,6 @@
 #include "shader.h"
 
-Shader::Shader(const char* vertexPath, const char* fragmentPath)
+Shader::Shader(const std::string vertexPath, const std::string fragmentPath)
     {
         // 1. retrieve the vertex/fragment source code from filePath
         std::string vertexCode;
@@ -13,8 +13,8 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath)
         try 
         {
             // open files
-            vShaderFile.open(vertexPath);
-            fShaderFile.open(fragmentPath);
+            vShaderFile.open(vertexPath.data());
+            fShaderFile.open(fragmentPath.data());
             std::stringstream vShaderStream, fShaderStream;
             // read file's buffer contents into streams
             vShaderStream << vShaderFile.rdbuf();
@@ -76,6 +76,10 @@ Shader::Shader(const char* vertexPath, const char* fragmentPath)
     { 
         glUniform1f(glGetUniformLocation(ID, name.c_str()), value); 
     }
+
+Shader::~Shader() {
+    glDeleteProgram(ID);
+}
 
 void Shader::checkCompileErrors(unsigned int shader, std::string type)
 {

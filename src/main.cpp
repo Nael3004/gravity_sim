@@ -7,6 +7,7 @@
 
 constexpr double G = 1.0;
 constexpr double EPS = 0.0; 
+Renderer render(800,600);
 
 double totalEnergy(const std::vector<Body>& bodies) {
     double e = 0.0;
@@ -43,7 +44,9 @@ bool runTest(const char* name, std::unique_ptr<Integrator> integrator, double dt
     double maxRelDrift = 0.0, maxSepError = 0.0;
 
     for (int s = 0; s < steps; ++s) {
+        if (render.shouldClose()) break;
         sim.step();
+        render.draw(sim.bodies());
         double e = totalEnergy(sim.bodies());
         maxRelDrift = std::max(maxRelDrift, std::abs((e - e0) / e0));
         double sep = (sim.bodies()[1].pos - sim.bodies()[0].pos).norm();

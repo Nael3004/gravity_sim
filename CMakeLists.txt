@@ -28,3 +28,5 @@ target_link_libraries(gravity_sim
     OpenGL::GL
     glfw
 )
+
+target_compile_definitions(gravity_sim PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/")
