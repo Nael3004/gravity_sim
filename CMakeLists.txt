@@ -18,6 +18,7 @@ add_executable(gravity_sim
     src/leapfrog.cpp
     src/semi_implicit.cpp
     src/shader.cpp
+    src/camera.cpp
 )
 
 target_include_directories(gravity_sim PRIVATE src)
