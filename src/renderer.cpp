@@ -20,6 +20,9 @@ Renderer::Renderer(int width, int height, glm::vec3 cam_pos, std::string name) {
     glEnable(GL_PROGRAM_POINT_SIZE);
     glViewport(0, 0, width, height);
 
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+
     program_ = std::make_unique<Shader>(SHADER_DIR "/shader.vert", SHADER_DIR "/shader.frag");
     camera_ = std::make_unique<Camera>(cam_pos);
     glGenVertexArrays(1, &vao_);
@@ -35,8 +38,6 @@ Renderer::Renderer(int width, int height, glm::vec3 cam_pos, std::string name) {
 
     lastX = scr_width / 2.0f;
     lastY = scr_height / 2.0f;
-
-    glfwSetWindowUserPointer(window_, this);
 
     glfwSetWindowUserPointer(window_, this);
     glfwSetFramebufferSizeCallback(window_, framebuffer_size_callback);
@@ -95,8 +96,14 @@ void Renderer::draw(const std::vector<Body>& bodies) {
     // -------------------------------------------------------------------------------
     glfwSwapBuffers(window_);
     glfwPollEvents();
-    lastFrame_ = now;
+    lastFrame_ = glfwGetTime();
     now = glfwGetTime();
+}
+
+void Renderer::pushTrailPoint(Trail& t, const glm::vec3& p) {
+    t.head = (t.head + 1) % t.capacity;
+    glNamedBufferSubData(t.vbo, t.head * sizeof(glm::vec3), sizeof(glm::vec3), &p);
+    t.count = std::min(t.count + 1, t.capacity);
 }
 
 void Renderer::framebuffer_size_callback(GLFWwindow* window, int width, int height)
@@ -122,8 +129,6 @@ void Renderer::processInput(GLFWwindow *window)
         camera_->ProcessKeyboard(LEFT, dt);
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         camera_->ProcessKeyboard(RIGHT, dt);
-    if(glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
-        glfwSetWindowShouldClose(window, true);
 }
 
 // glfw: whenever the mouse moves, this callback is called

@@ -6,6 +6,8 @@ class ForceCalculator {
 public:
     virtual ~ForceCalculator() = default;
     virtual void compute(std::vector<Body>& bodies) = 0; 
+    virtual double getG() = 0;
+    virtual double getEps() = 0;
 };
 
 class Integrator {

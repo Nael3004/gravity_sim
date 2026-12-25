@@ -17,7 +17,7 @@ void Simulation::add_body(const Body &b) {
 
 double Simulation::totalKinetic() const {
     double ke = 0;
-    for (Body b : bodies_) {
+    for (const Body& b : bodies_) {
         ke += b.k_energy();
     }
     return ke;
@@ -25,8 +25,21 @@ double Simulation::totalKinetic() const {
 
 double Simulation::totalMomentum() const {
     double momentum = 0;
-    for (Body b : bodies_) {
+    for (const Body& b : bodies_) {
         momentum +=  b.momentum();
     }
     return momentum;
 };
+
+double Simulation::totalEnergy(const std::vector<Body>& bodies) const {
+    double e = 0.0;
+    force_.getG
+    for (size_t i = 0; i < bodies.size(); ++i) {
+        e += 0.5 * bodies[i].mass * bodies[i].vel.squaredNorm();
+        for (size_t j = i + 1; j < bodies.size(); ++j) {
+            double r = std::sqrt((bodies[j].pos - bodies[i].pos).squaredNorm() + EPS * EPS);
+            e -= G * bodies[i].mass * bodies[j].mass / r;
+        }
+    }
+    return e;
+}

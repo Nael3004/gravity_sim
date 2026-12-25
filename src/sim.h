@@ -18,10 +18,10 @@ class Simulation {
         const std::vector<Body>& bodies() const {return bodies_;};
         double totalKinetic() const;
         double totalMomentum() const;
+        double totalEnergy(const std::vector<Body>& bodies) const;
     private:
         std::vector<Body> bodies_;
-        double dt, G, eps;
-        double t;
+        double dt;
         std::unique_ptr<ForceCalculator> force_;
         std::unique_ptr<Integrator> integrator_;
 };

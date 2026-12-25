@@ -6,9 +6,9 @@ void DirectSummation::compute(std::vector<Body>& bodies) {
     int size = bodies.size();
 
     for (int i = 0;i < size; ++i) {
-        Body b1 = bodies[i];
+        const Body& b1 = bodies[i];
         for (int j = i + 1; j < size; ++j) {
-            Body b2 = bodies[j];
+            const Body& b2 = bodies[j];
             Eigen::Vector3d r = b2.pos - b1.pos;
             double d2 = r.squaredNorm() + eps2_;
             double invD3 = 1.0 / (d2 * std::sqrt(d2));

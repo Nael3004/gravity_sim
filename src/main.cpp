@@ -7,25 +7,6 @@
 
 constexpr double G = 1.0;
 constexpr double EPS = 0.0; 
-Renderer render(800,600);
-
-double totalEnergy(const std::vector<Body>& bodies) {
-    double e = 0.0;
-    for (size_t i = 0; i < bodies.size(); ++i) {
-        e += 0.5 * bodies[i].mass * bodies[i].vel.squaredNorm();
-        for (size_t j = i + 1; j < bodies.size(); ++j) {
-            double r = std::sqrt((bodies[j].pos - bodies[i].pos).squaredNorm() + EPS * EPS);
-            e -= G * bodies[i].mass * bodies[j].mass / r;
-        }
-    }
-    return e;
-}
-
-Eigen::Vector3d totalMomentum(const std::vector<Body>& bodies) {
-    Eigen::Vector3d p = Eigen::Vector3d::Zero();
-    for (const auto& b : bodies) p += b.mass * b.vel;
-    return p;
-}
 
 // Two equal masses (m = 1) on a circular orbit, separation d = 2, G = 1:
 //   relative speed = sqrt(G (m1 + m2) / d) = 1, so each body moves at 0.5
@@ -44,9 +25,9 @@ bool runTest(const char* name, std::unique_ptr<Integrator> integrator, double dt
     double maxRelDrift = 0.0, maxSepError = 0.0;
 
     for (int s = 0; s < steps; ++s) {
-        if (render.shouldClose()) break;
+        //if (render.shouldClose()) break;
         sim.step();
-        render.draw(sim.bodies());
+        //render.draw(sim.bodies());
         double e = totalEnergy(sim.bodies());
         maxRelDrift = std::max(maxRelDrift, std::abs((e - e0) / e0));
         double sep = (sim.bodies()[1].pos - sim.bodies()[0].pos).norm();
@@ -66,6 +47,7 @@ bool runTest(const char* name, std::unique_ptr<Integrator> integrator, double dt
 
 int main() {
     bool ok = true;
+    Renderer render(800,600);
     ok &= runTest("Leapfrog",            std::make_unique<Leapfrog>(),          0.01, 1e-3);
     ok &= runTest("Semi-implicit Euler", std::make_unique<SemiImplicit>(), 0.01, 5e-2);
     return ok ? 0 : 1;

@@ -8,6 +8,7 @@
 #include <memory>
 #include "shader.h"
 #include "camera.h"
+#include "trail.h"
 
 class Renderer {
 public:
@@ -28,6 +29,9 @@ private:
     double now, lastFrame_;
 
     void processInput(GLFWwindow *window);
+
+    void pushTrailPoint(Trail& t, const glm::vec3& p);
+    void drawTrails() const;
 
     static void mouse_callback(GLFWwindow* window, double xposIn, double yposIn);
     static void scroll_callback(GLFWwindow* window, double, double yoffset);
