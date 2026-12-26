@@ -10,8 +10,28 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 find_package(Eigen3 REQUIRED NO_MODULE)
+
+add_library(physics STATIC
+    src/sim.cpp src/direct_sum.cpp src/leapfrog.cpp src/semi_implicit.cpp)
+target_include_directories(physics PUBLIC src)
+target_link_libraries(physics PUBLIC Eigen3::Eigen)
+target_compile_options(physics PRIVATE -Wall -Wextra)
+
+enable_testing()
+add_executable(physics_tests tests/phys_tests.cpp)
+target_link_libraries(physics_tests PRIVATE physics)
+add_test(NAME physics COMMAND physics_tests)
+
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
+
+include(FetchContent)
+FetchContent_Declare(glm
+    GIT_REPOSITORY https://github.com/g-truc/glm.git
+    GIT_TAG 1.0.1
+    GIT_SHALLOW TRUE
+    GIT_PROGRESS TRUE)
+FetchContent_MakeAvailable(glm)
 
 add_executable(gravity_sim
     src/main.cpp
@@ -34,5 +54,3 @@ target_link_libraries(gravity_sim
     OpenGL::GL
     glfw
 )
-
-target_compile_definitions(gravity_sim PRIVATE SHADER_DIR="${CMAKE_SOURCE_DIR}/shaders/")

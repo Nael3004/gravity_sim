@@ -44,6 +44,8 @@ Renderer::Renderer(int width, int height, glm::vec3 cam_pos, std::string name) {
     glfwSetCursorPosCallback(window_, mouse_callback);
     glfwSetScrollCallback(window_, scroll_callback);
     glfwSetInputMode(window_, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+
+    lastFrame_ = glfwGetTime();
 }
 
 Renderer::~Renderer() {
@@ -54,8 +56,16 @@ Renderer::~Renderer() {
     glfwTerminate();
 }
 
-void Renderer::draw(const std::vector<Body>& bodies) {
+double Renderer::beginFrame() {
+    double t = glfwGetTime();
+    deltaTime_ = std::min(t - lastFrame_, 0.25);   // clamp huge stalls
+    lastFrame_ = t;
+    glfwPollEvents();
     processInput(window_);
+    return deltaTime_;
+}
+
+void Renderer::draw(const std::vector<Body>& bodies) {
     scratch_.clear();
     int count = 0;
     for (const Body &b: bodies) {
@@ -95,9 +105,6 @@ void Renderer::draw(const std::vector<Body>& bodies) {
     // glfw: swap buffers and poll IO events (keys pressed/released, mouse moved etc.)
     // -------------------------------------------------------------------------------
     glfwSwapBuffers(window_);
-    glfwPollEvents();
-    lastFrame_ = glfwGetTime();
-    now = glfwGetTime();
 }
 
 void Renderer::pushTrailPoint(Trail& t, const glm::vec3& p) {
@@ -116,7 +123,7 @@ void Renderer::framebuffer_size_callback(GLFWwindow* window, int width, int heig
 
 void Renderer::processInput(GLFWwindow *window)
 {
-    float dt = static_cast<float>(now - lastFrame_);
+    float dt = static_cast<float>(deltaTime_);
     
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);

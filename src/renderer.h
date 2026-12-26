@@ -15,7 +15,9 @@ public:
     Renderer(int width, int height, glm::vec3 cam_pos=glm::vec3(0.0f, 0.0f, 3.0f), std::string name="Gravity Simulation");
     ~Renderer();
 
+    double beginFrame();
     void draw(const std::vector<Body>& bodies);
+
     bool shouldClose() const;
 private:
     GLuint vao_, vbo_;
@@ -26,7 +28,8 @@ private:
     bool firstMouse = true;
     size_t buffer_s = 10000;
     float scr_width, scr_height, lastX, lastY;
-    double now, lastFrame_;
+    double lastFrame_ = 0.0;
+    double deltaTime_ = 0.0;;
 
     void processInput(GLFWwindow *window);
 
