@@ -43,6 +43,7 @@ add_executable(gravity_sim
     src/semi_implicit.cpp
     src/shader.cpp
     src/camera.cpp
+    src/scene.cpp
 )
 
 target_include_directories(gravity_sim PRIVATE src)
